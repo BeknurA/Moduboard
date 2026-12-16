@@ -1,0 +1,69 @@
+/*
+ * Each colour is given once for both themes. Settings switch the theme by
+ * setting data-theme, which changes color-scheme and therefore light-dark().
+ */
+:root {
+  color-scheme: light dark;
+
+  --page: light-dark(#f5f5f5, #121212);
+  --surface: light-dark(#ffffff, #1e1e1e);
+  --sunken: light-dark(#e9e9e9, #181818);
+  --hover: light-dark(#f0f0f0, #2a2a2a);
+  --ink: light-dark(#1a1a1a, #ededed);
+  --ink-soft: light-dark(#5f5f5f, #a6a6a6);
+  --line: light-dark(#dedede, #333333);
+  --line-strong: light-dark(#b5b5b5, #555555);
+
+  --accent: light-dark(#1f1f1f, #ededed);
+  --accent-strong: light-dark(#3a3a3a, #ffffff);
+  --accent-wash: light-dark(#e6e6e6, #353535);
+  --on-accent: light-dark(#ffffff, #161616);
+  --danger: light-dark(#b3261e, #ff9c93);
+  --danger-wash: light-dark(#fbe6e4, #452422);
+
+  --side: light-dark(#ffffff, #1a1a1a);
+  --side-active: light-dark(#ebebeb, #303030);
+  --side-ink: light-dark(#1a1a1a, #ededed);
+  --side-soft: light-dark(#5f5f5f, #a6a6a6);
+  --highlight: light-dark(#8a8a8a, #a6a6a6);
+
+  --done: light-dark(#4a4a4a, #b8b8b8);
+  --open: light-dark(#dcdcdc, #3d3d3d);
+
+  /* A project keeps its colour on every page. The server sends the number. */
+  --project-1: light-dark(#1c79d4, #4a97e6);
+  --project-2: light-dark(#e0632a, #e8743c);
+  --project-3: light-dark(#8a55c8, #a47ae0);
+  --project-4: light-dark(#c99700, #b98c12);
+  --project-5: light-dark(#cf3f73, #dc5f8c);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--ink);
+  font: 15px/1.5 'Onest Variable', system-ui, sans-serif;
+}
+
+h1 { margin: 0; font-size: 28px; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+h2 { margin: 0; font-size: 16px; font-weight: 650; line-height: 1.35; }
+a { color: var(--accent); }
+
+input:not([type='checkbox']), select {
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+input::placeholder { color: var(--ink-soft); opacity: 1; }
+input:disabled { background: var(--hover); color: var(--ink-soft); }
+input[type='checkbox'] { width: 18px; height: 18px; margin: 0; accent-color: var(--accent); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }

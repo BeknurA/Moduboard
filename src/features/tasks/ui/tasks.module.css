@@ -1,0 +1,36 @@
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.toolbar input { flex: 0 1 220px; }
+.filter { display: flex; flex-wrap: wrap; gap: 2px; }
+.filter button { min-height: 38px; padding: 0 10px; border: 0; border-radius: 8px; background: transparent; color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer; }
+.filter button:hover { background: var(--sunken); color: var(--ink); }
+.filter button[aria-pressed='true'] { background: var(--surface); color: var(--ink); font-weight: 600; }
+
+.board { display: grid; grid-template-columns: repeat(4, minmax(244px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+.column { display: flex; flex-direction: column; gap: 10px; min-height: 240px; padding: 12px; border-radius: 12px; background: var(--sunken); }
+.column h2 { display: flex; justify-content: space-between; margin: 2px 4px 4px; }
+.column h2 span { color: var(--ink-soft); font-weight: 450; }
+.dropTarget { outline: 2px solid var(--accent); outline-offset: -2px; }
+.empty { margin: 4px; color: var(--ink-soft); font-size: 14px; }
+
+.card { display: grid; gap: 7px; padding: 13px 13px 9px; border-radius: 8px; background: var(--surface); cursor: grab; }
+.card:active { cursor: grabbing; }
+.card p { margin: 0; font-size: 13px; color: var(--ink-soft); }
+.card h3 { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.35; overflow-wrap: anywhere; }
+.origin { display: flex; justify-content: space-between; gap: 8px; white-space: nowrap; }
+.meta { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+.high { display: inline-flex; align-items: center; gap: 3px; color: var(--ink); font-weight: 600; }
+.card .overdue { color: var(--danger); font-weight: 600; }
+.person { display: flex; align-items: center; gap: 8px; }
+.cardActions { display: flex; align-items: center; justify-content: space-between; margin: 0 -5px; padding-top: 6px; border-top: 1px solid var(--line); }
+.cardActions select, .cardActions button { min-height: 32px; padding: 0 8px; font-size: 13px; }
+.cardActions select { border-color: transparent; background: transparent; cursor: pointer; }
+.cardActions select:hover { background: var(--hover); }
+.cardActions button { color: var(--ink-soft); }
+.cardActions .confirm { background: var(--danger-wash); color: var(--danger); font-weight: 600; }
+
+.form { display: grid; grid-template-columns: 2fr repeat(4, minmax(120px, 1fr)) auto; gap: 12px; align-items: end; margin-bottom: 18px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.form p { grid-column: 1 / -1; margin: 0; color: var(--danger); }
+@media (max-width: 1200px) { .form { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 620px) { .form { grid-template-columns: 1fr; } }
+
+.changeError { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding: 6px 6px 6px 14px; border-radius: 8px; background: var(--danger-wash); }

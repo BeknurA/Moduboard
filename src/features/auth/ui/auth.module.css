@@ -1,0 +1,30 @@
+.screen { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(400px, 1fr); min-height: 100dvh; background: var(--surface); }
+.screen .form { place-self: center; padding: 32px 24px; }
+.artwork { display: flex; flex-direction: column; overflow: hidden; height: 100dvh; padding: 36px 44px 0; background: var(--side); color: var(--side-ink); }
+.artwork p { max-width: 12ch; margin: 56px 0 48px; font-size: clamp(34px, 4vw, 54px); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; }
+.columns { display: grid; flex: 1; grid-template-columns: repeat(4, 1fr); gap: 14px; min-height: 0; }
+.columns div { display: flex; flex-direction: column; gap: 12px; padding: 12px 12px 0; border-radius: 14px 14px 0 0; background: var(--side-active); }
+.columns i { flex: none; border-radius: 9px; }
+@media (max-width: 860px) {
+  .screen { display: block; }
+  .artwork { height: auto; padding: 20px 24px; }
+  .artwork p, .columns { display: none; }
+  .screen .form { width: 100%; max-width: 440px; margin: 24px auto; }
+}
+
+.restoring { padding: 72px 16px; text-align: center; color: var(--ink-soft); }
+.form { display: grid; gap: 18px; width: min(400px, 100%); }
+.form p { margin: 0; }
+.form .hint { margin-top: -10px; color: var(--ink-soft); }
+.notice { padding: 10px 12px; border-radius: 8px; background: var(--accent-wash); }
+.error { padding: 10px 12px; border-radius: 8px; background: var(--danger-wash); }
+
+.menu { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+.menu a { display: flex; align-items: center; gap: 9px; padding: 4px 10px 4px 4px; border-radius: 20px; color: var(--ink); font-weight: 550; text-decoration: none; }
+.menu a:hover { background: var(--surface); }
+
+.profile { width: min(560px, 100%); padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.person { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.person span:first-child { width: 52px; height: 52px; font-size: 18px; }
+.person p { margin: 0; color: var(--ink-soft); }
+@media (max-width: 860px) { .menu a { font-size: 0; gap: 0; padding: 4px; } }
